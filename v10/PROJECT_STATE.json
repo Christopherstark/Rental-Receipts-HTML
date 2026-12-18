@@ -1,0 +1,21 @@
+{
+  "schema": "handoff-complete/1",
+  "project": "Gallarzo LLC Rental Receipts",
+  "revision": "v10.0",
+  "updated": "2026-12-17",
+  "transfer_intent": "continue",
+  "entry_points": { "app": "Code_v10_rent_increase_and_vacant.gs", "tests": "tests/run_tests.js" },
+  "source": ["Code_v10_rent_increase_and_vacant.gs"],
+  "docs": {
+    "handoff": "HANDOFF.md", "agents": "AGENTS.md", "changelog": "CHANGELOG.md",
+    "readme": "README.md", "design_system": "DESIGN_SYSTEM.md"
+  },
+  "verification": [
+    { "check": "offline tests with invented tenants", "command": "node tests/run_tests.js", "result": "passed", "date": "2026-12-17" },
+    { "check": "December output against live sheet data, Google services faked", "command": "manual", "result": "passed", "date": "2026-12-17" },
+    { "check": "v10 run inside Google Apps Script", "command": "manual", "result": "not run", "date": "2026-12-17" }
+  ],
+  "external_requirements": ["Google account with access to the sheet", "Access to the Drive receipts folder"],
+  "open_issues": ["Single-tenant runs replace the month's All_Receipts PDF", "v10 function names not checked against the project's other script files"],
+  "next_steps": ["User installs v10 and runs December"]
+}
